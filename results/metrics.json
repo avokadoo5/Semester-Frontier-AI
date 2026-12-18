@@ -1,4 +1,14 @@
 {
-  "baseline": {"accuracy": null, "precision_spam": null, "recall_spam": null, "f1_spam": null},
-  "lora": {"accuracy": null, "precision_spam": null, "recall_spam": null, "f1_spam": null}
+  "baseline": {
+    "accuracy": 0.9715909090909091,
+    "precision_spam": 0.9647058823529412,
+    "recall_spam": 0.9761904761904762,
+    "f1_spam": 0.9704142011834319
+  },
+  "lora": {
+    "accuracy": 0.9090909090909091,
+    "precision_spam": 0.8695652173913043,
+    "recall_spam": 0.9523809523809523,
+    "f1_spam": 0.9090909090909091
+  }
 }

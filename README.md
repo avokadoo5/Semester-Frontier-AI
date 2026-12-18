@@ -34,6 +34,12 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
+Файл зависимостей устанавливает CUDA-сборку PyTorch для NVIDIA GPU. Проверка доступности GPU:
+
+```powershell
+.\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+```
+
 ## Запуск
 
 Из корня проекта запустите обучение и оценку через Python из виртуального окружения.

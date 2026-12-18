@@ -1,6 +1,6 @@
 # Детектор спама в комментариях YouTube
 
-Автор: студент семестрового проекта, ФИО и группа уточняются  
+Автор: Трохимчук Иван Александрович, группа ВВТ-206  
 Курс: Введение в фронтирные ИИ  
 Дата: 2026-12-18
 
@@ -20,36 +20,22 @@
 
 | Метрика | Baseline (TF-IDF + LogReg) | DistilBERT + LoRA |
 |---|---:|---:|
-| Accuracy | см. `results/metrics.json` | см. `results/metrics.json` |
-| Precision (spam) | см. файл результатов | см. файл результатов |
-| Recall (spam) | см. файл результатов | см. файл результатов |
-| F1 (spam) | см. файл результатов | см. файл результатов |
+| Accuracy | **97.16%** | 90.91% |
+| Precision (spam) | **96.47%** | 86.96% |
+| Recall (spam) | **97.62%** | 95.24% |
+| F1 (spam) | **97.04%** | 90.91% |
 
-Результаты заполняются после запуска обучения. Анализ FP/FN и confusion matrix выполняются в главном ноутбуке и `src/evaluate.py`.
+Метрики рассчитаны на тестовой выборке из 176 комментариев. Baseline превзошёл LoRA по F1 spam на 6.13 процентного пункта. Для LoRA получены 12 false positive и 4 false negative. Точные значения находятся в [results/metrics.json](results/metrics.json), матрица ошибок — в [results/figures/confusion_matrix.png](results/figures/confusion_matrix.png).
 
 ## Установка
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Файл зависимостей устанавливает CUDA-сборку PyTorch для NVIDIA GPU. Проверка доступности GPU:
-
-```powershell
-.\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))"
+```bash
+pip install -r requirements.txt
 ```
 
 ## Запуск
 
-Из корня проекта запустите обучение и оценку через Python из виртуального окружения.
-
-```powershell
-.\.venv\Scripts\python.exe src/train.py
-.\.venv\Scripts\python.exe src/evaluate.py
-```
-
-В Google Colab откройте `notebooks/03_experiments.ipynb` и выберите Runtime → T4 GPU. EDA и baseline находятся в `notebooks/01_eda.ipynb` и `notebooks/02_baseline.ipynb`.
+Локально выполните `python src/train.py`, затем `python src/evaluate.py`. В Google Colab откройте `notebooks/03_experiments.ipynb` и выберите Runtime → T4 GPU. EDA и baseline находятся в `notebooks/01_eda.ipynb` и `notebooks/02_baseline.ipynb`.
 
 ## Структура
 
@@ -71,7 +57,7 @@ project/
 
 ## Вклад авторов
 
-Один студент выполнил все этапы проекта: подготовку данных, baseline, LoRA-обучение, оценку, анализ ошибок, отчёт и презентацию.
+Трохимчук Иван Александрович: подготовка данных, baseline, LoRA-обучение, оценка, анализ ошибок, отчёт и презентация.
 
 ## Лицензия
 
